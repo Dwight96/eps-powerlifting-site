@@ -1,0 +1,1119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no" />
+  <title>EPS — Edwards PowerLifting Supplies | Online Shop</title>
+  <meta name="description" content="EPS — Edwards PowerLifting Supplies. One-page online shop for powerlifting supplies: lever belts, deadlift shoes, squat shoes, sleeves, knee sleeves, wrist wraps, gym bags, chalk and singlets." />
+
+  <!-- Montserrat (sans-serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 4.6 (jQuery-compatible) -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+
+  <style>
+    :root{
+      --bg: #07070a;
+      --panel: rgba(18,18,22,.90);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --line: rgba(248,250,252,.14);
+
+      --red: #e11d48;
+      --red2:#fb7185;
+      --white: #ffffff;
+
+      --radius: 16px;
+      --shadow: 0 18px 45px rgba(0,0,0,.55);
+      --focus: 0 0 0 3px rgba(225,29,72,.55);
+
+      color-scheme: dark;
+    }
+
+    html{ scroll-behavior: smooth; }
+    body{
+      margin: 0;
+      background:
+        radial-gradient(900px 450px at 15% 0%, rgba(225,29,72,.18), transparent 60%),
+        radial-gradient(900px 520px at 95% 5%, rgba(248,250,252,.08), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    /* Accessibility: visible skip link */
+    .skip-link{
+      position:absolute; left:-999px; top:10px;
+      background: var(--white); color:#000;
+      padding:.6rem .8rem; border-radius:.5rem;
+      z-index:9999;
+    }
+    .skip-link:focus{ left:10px; outline:none; box-shadow: var(--focus); }
+
+    /* Focus styles (keyboard) */
+    a:focus, button:focus, input:focus, select:focus, textarea:focus{
+      outline:none !important;
+      box-shadow: var(--focus) !important;
+    }
+
+    /* Panel/Card */
+    .panel{
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    /* Navbar */
+    .navbar{
+      backdrop-filter: blur(10px);
+      background: rgba(7,7,10,.80) !important;
+      border-bottom: 1px solid var(--line);
+    }
+    .ep-mark{
+      width: 34px; height: 34px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(225,29,72,.95), rgba(248,250,252,.20));
+      border: 1px solid rgba(248,250,252,.12);
+      box-shadow: var(--shadow);
+      display:inline-block;
+      position: relative;
+      flex: 0 0 auto;
+    }
+    .ep-mark::after{
+      content:"EPS";
+      position:absolute; inset:0;
+      display:flex; align-items:center; justify-content:center;
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: .05em;
+      color: var(--text);
+    }
+
+    .navbar-dark .navbar-nav .nav-link{
+      color: var(--muted);
+      border-radius: 999px;
+      padding: .45rem .85rem;
+      border: 1px solid transparent;
+    }
+    .navbar-dark .navbar-nav .nav-link:hover,
+    .navbar-dark .navbar-nav .nav-link.active{
+      color: var(--text);
+      background: rgba(248,250,252,.04);
+      border-color: var(--line);
+    }
+
+    /* Hero */
+    .hero{ padding: 2rem 1.25rem; }
+    .kicker{
+      color: var(--muted);
+      letter-spacing: .10em;
+      text-transform: uppercase;
+      font-size: .85rem;
+      margin-bottom: .55rem;
+    }
+    .hero h1{
+      font-size: clamp(1.9rem, 3vw, 2.6rem);
+      line-height: 1.15;
+      margin-bottom: .75rem;
+      font-weight: 800;
+    }
+    .hero p{
+      color: var(--muted);
+      max-width: 72ch;
+      margin-bottom: 1.15rem;
+    }
+
+    /* Buttons */
+    .btn-ep{
+      color: var(--white);
+      background: linear-gradient(135deg, rgba(225,29,72,.95), rgba(251,113,133,.75));
+      border: 0;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+    .btn-ep:hover{ filter: brightness(1.02); color: var(--white); }
+    .btn-ghost{
+      color: var(--text);
+      background: rgba(248,250,252,.04);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-weight: 800;
+    }
+    .btn-ghost:hover{ background: rgba(248,250,252,.06); color: var(--text); }
+
+    /* Section headings */
+    .section-title{
+      font-size: 1.35rem;
+      margin: 1.75rem 0 .75rem;
+      font-weight: 800;
+    }
+    .section-subtitle{
+      color: var(--muted);
+      margin-top: -.25rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Product cards */
+    .product-card{ height: 100%; transition: transform .12s ease; overflow:hidden; }
+    .product-card:hover{ transform: translateY(-2px); }
+
+    .product-media{
+      height: 180px;
+      border-top-left-radius: var(--radius);
+      border-top-right-radius: var(--radius);
+      border-bottom: 1px solid var(--line);
+      background: rgba(248,250,252,.03);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Default: fill frame */
+    .product-media img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display:block;
+      filter: saturate(1.05) contrast(1.02);
+      transform: scale(1.02);
+    }
+
+    /* For images that should show the entire item (no cropping) */
+    .product-media.contain img{
+      object-fit: contain;
+      transform: none;
+      background: rgba(7,7,10,.35);
+      padding: 10px;
+    }
+
+    .media-overlay{
+      position:absolute; inset:0;
+      background: linear-gradient(180deg, rgba(7,7,10,.05) 0%, rgba(7,7,10,.60) 100%);
+      pointer-events:none;
+    }
+
+    /* EPS logo badge on every item image */
+    .eps-badge{
+      position:absolute;
+      top: 10px;
+      left: 10px;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(248,250,252,.16);
+      background: rgba(7,7,10,.55);
+      color: var(--text);
+      font-weight: 800;
+      font-size: .78rem;
+      letter-spacing: .06em;
+      backdrop-filter: blur(8px);
+      text-transform: uppercase;
+    }
+    .eps-dot{
+      width: 10px; height: 10px; border-radius: 50%;
+      background: linear-gradient(135deg, rgba(225,29,72,.95), rgba(251,113,133,.65));
+      box-shadow: 0 0 0 2px rgba(248,250,252,.10);
+    }
+
+    .media-label{
+      position:absolute;
+      right: 10px; bottom: 10px;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(248,250,252,.16);
+      background: rgba(7,7,10,.55);
+      color: var(--text);
+      font-weight: 800;
+      font-size: .85rem;
+      letter-spacing: .02em;
+      backdrop-filter: blur(8px);
+    }
+
+    .price{ font-weight: 800; color: var(--text); }
+    .badge-tag{
+      background: rgba(248,250,252,.05);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-weight: 700;
+      border-radius: 999px;
+      padding: .25rem .55rem;
+      font-size: .8rem;
+      margin-right: .35rem;
+      display:inline-block;
+      margin-top: .35rem;
+    }
+
+    /* Forms */
+    .form-control, .custom-select{
+      background: rgba(0,0,0,.20);
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 14px;
+    }
+    .form-control::placeholder{ color: rgba(203,213,225,.70); }
+    .form-control:focus, .custom-select:focus{
+      background: rgba(0,0,0,.22);
+      border-color: rgba(225,29,72,.65);
+    }
+    .invalid-feedback{ color: #ffb4b4; }
+
+    /* Cart qty visibility fix */
+    #cartModal .input-group .form-control{
+      background: rgba(0,0,0,.45) !important;
+      color: var(--text) !important;
+      border: 1px solid rgba(248,250,252,.22) !important;
+    }
+    #cartModal .input-group .form-control[readonly]{
+      opacity: 1 !important;
+    }
+
+    /* Toast */
+    .toast{
+      background: rgba(18,18,22,.96);
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Reduce motion */
+    @media (prefers-reduced-motion: reduce){
+      *{ scroll-behavior: auto !important; transition: none !important; }
+    }
+
+    /* Footer */
+    footer{
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      padding: 1.25rem 0;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- NAV -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top" aria-label="Primary navigation">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#top" aria-label="EPS — Edwards PowerLifting Supplies home">
+        <span class="ep-mark mr-2" aria-hidden="true"></span>
+        <span>
+          <strong>EPS</strong> — Edwards PowerLifting Supplies<br>
+          <small class="text-muted" style="color:var(--muted)!important;">Powerlifting supplies</small>
+        </span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navLinks"
+              aria-controls="navLinks" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navLinks">
+        <ul class="navbar-nav ml-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#shop">Shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="#value">Why EPS</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+
+          <li class="nav-item ml-lg-2 mt-2 mt-lg-0">
+            <button id="openCartBtn" class="btn btn-ghost btn-sm" type="button"
+                    data-toggle="modal" data-target="#cartModal" aria-label="Open shopping cart">
+              Cart <span id="cartCount" class="badge badge-light ml-1">0</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main" class="container" style="padding-top: 1.25rem;" tabindex="-1">
+    <!-- Screen-reader status updates -->
+    <div class="sr-only" aria-live="polite" aria-atomic="true" id="srStatus"></div>
+
+    <!-- HERO -->
+    <section id="top" class="panel hero" aria-labelledby="heroTitle">
+      <div class="kicker">Edwards PowerLifting Supplies</div>
+      <h1 id="heroTitle">Gear that supports the work you put in.</h1>
+      <p>
+        EPS was built from Dwight’s passion for powerlifting and the small details that matter on heavy days:
+        reliable bracing, stable footwear, durable kit, and essentials that keep training consistent.
+        This shop brings together a focused range of powerlifting supplies with a clean, easy-to-use experience.
+      </p>
+      <div class="d-flex flex-wrap" style="gap:.6rem;">
+        <a class="btn btn-ep" href="#shop">Shop now</a>
+        <a class="btn btn-ghost" href="#contact">Contact</a>
+      </div>
+    </section>
+
+    <!-- SHOP -->
+    <section id="shop" aria-labelledby="shopTitle">
+      <h2 class="section-title" id="shopTitle">Shop</h2>
+      <p class="section-subtitle">Search, filter, view details, add to cart, and checkout.</p>
+
+      <div class="panel p-3 mb-3" aria-label="Product filters">
+        <div class="form-row">
+          <div class="col-12 col-md-5 mb-2 mb-md-0">
+            <label class="sr-only" for="searchInput">Search products</label>
+            <input id="searchInput" class="form-control" type="search"
+                   placeholder="Search (e.g., lever belt, singlet, chalk)" aria-label="Search products">
+          </div>
+
+          <div class="col-12 col-md-4 mb-2 mb-md-0">
+            <label class="sr-only" for="categorySelect">Filter by category</label>
+            <select id="categorySelect" class="custom-select" aria-label="Filter products by category">
+              <option value="all" selected>All categories</option>
+              <option value="Belts">Belts</option>
+              <option value="Shoes">Shoes</option>
+              <option value="Sleeves">Sleeves</option>
+              <option value="Wraps">Wraps</option>
+              <option value="Bags">Bags</option>
+              <option value="Chalk">Chalk</option>
+              <option value="Singlets">Singlets</option>
+            </select>
+          </div>
+
+          <div class="col-12 col-md-3">
+            <button id="resetFilters" class="btn btn-ghost btn-block" type="button">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="productGrid" class="row"></div>
+    </section>
+
+    <!-- VALUE / WHY EPS -->
+    <section id="value" aria-labelledby="valueTitle">
+      <h2 class="section-title" id="valueTitle">Why EPS</h2>
+      <p class="section-subtitle">
+        A focused catalogue, clear information, and an interface designed to feel fast and straightforward on any device.
+      </p>
+
+      <div class="row">
+        <div class="col-12 col-lg-4 mb-3">
+          <div class="panel p-3 h-100">
+            <h3 class="h5" style="font-weight:800;">Built around real training needs</h3>
+            <p class="mb-0" style="color:var(--muted);">
+              Each product is presented with scannable labels, concise descriptions, and predictable actions to support quick decisions.
+            </p>
+          </div>
+        </div>
+        <div class="col-12 col-lg-4 mb-3">
+          <div class="panel p-3 h-100">
+            <h3 class="h5" style="font-weight:800;">Responsive design</h3>
+            <p class="mb-0" style="color:var(--muted);">
+              The layout adapts from mobile to desktop with a consistent grid and spacing system.
+            </p>
+          </div>
+        </div>
+        <div class="col-12 col-lg-4 mb-3">
+          <div class="panel p-3 h-100">
+            <h3 class="h5" style="font-weight:800;">Accessible interactions</h3>
+            <p class="mb-0" style="color:var(--muted);">
+              Keyboard-friendly navigation, visible focus styles, labelled controls, and clear validation feedback.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" aria-labelledby="faqTitle">
+      <h2 class="section-title" id="faqTitle">FAQ</h2>
+      <p class="section-subtitle">Quick answers for common buying questions.</p>
+
+      <div id="faqAccordion" class="panel p-2">
+        <div class="card bg-transparent border-0">
+          <div class="card-header bg-transparent border-0" id="q1">
+            <h3 class="mb-0">
+              <button class="btn btn-ghost btn-block text-left" type="button" data-toggle="collapse"
+                      data-target="#a1" aria-expanded="true" aria-controls="a1">
+                Are the lever belts suitable for competition?
+              </button>
+            </h3>
+          </div>
+          <div id="a1" class="collapse show" aria-labelledby="q1" data-parent="#faqAccordion">
+            <div class="card-body" style="color:var(--muted);">
+              EPS belts are designed for heavy training and competition-style use. Always confirm federation rules and sizing before competing.
+            </div>
+          </div>
+        </div>
+
+        <div class="card bg-transparent border-0">
+          <div class="card-header bg-transparent border-0" id="q2">
+            <h3 class="mb-0">
+              <button class="btn btn-ghost btn-block text-left collapsed" type="button" data-toggle="collapse"
+                      data-target="#a2" aria-expanded="false" aria-controls="a2">
+                What is the difference between squat shoes and deadlift shoes?
+              </button>
+            </h3>
+          </div>
+          <div id="a2" class="collapse" aria-labelledby="q2" data-parent="#faqAccordion">
+            <div class="card-body" style="color:var(--muted);">
+              Squat shoes typically have a raised heel. Deadlift shoes are usually flat and thin for stability.
+            </div>
+          </div>
+        </div>
+
+        <div class="card bg-transparent border-0">
+          <div class="card-header bg-transparent border-0" id="q3">
+            <h3 class="mb-0">
+              <button class="btn btn-ghost btn-block text-left collapsed" type="button" data-toggle="collapse"
+                      data-target="#a3" aria-expanded="false" aria-controls="a3">
+                How do I choose sleeve thickness?
+              </button>
+            </h3>
+          </div>
+          <div id="a3" class="collapse" aria-labelledby="q3" data-parent="#faqAccordion">
+            <div class="card-body" style="color:var(--muted);">
+              Thicker sleeves usually feel tighter and offer more warmth and compression. Choose based on comfort and rules.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" aria-labelledby="contactTitle">
+      <h2 class="section-title" id="contactTitle">Contact</h2>
+      <p class="section-subtitle">Send a message and get product advice or order support.</p>
+
+      <div class="panel p-3">
+        <form id="contactForm" novalidate aria-label="Contact form">
+          <div class="form-row">
+            <div class="form-group col-12 col-md-6">
+              <label for="fullName">Full name</label>
+              <input type="text" class="form-control" id="fullName" required minlength="2"
+                     placeholder="e.g., Dwight Edwards" autocomplete="name">
+              <div class="invalid-feedback">Please enter a name (at least 2 characters).</div>
+            </div>
+
+            <div class="form-group col-12 col-md-6">
+              <label for="email">Email address</label>
+              <input type="email" class="form-control" id="email" required
+                     placeholder="e.g., name@example.com" autocomplete="email">
+              <div class="invalid-feedback">Please enter a valid email address.</div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group col-12 col-md-6">
+              <label for="topic">Topic</label>
+              <select id="topic" class="custom-select" required>
+                <option value="" selected disabled>Select a topic…</option>
+                <option>Product advice</option>
+                <option>Order query</option>
+                <option>Returns</option>
+                <option>Wholesale / partnerships</option>
+              </select>
+              <div class="invalid-feedback">Please choose a topic.</div>
+            </div>
+
+            <div class="form-group col-12 col-md-6">
+              <label for="urgency">Urgency</label>
+              <select id="urgency" class="custom-select" required>
+                <option value="" selected disabled>Select urgency…</option>
+                <option>Normal (24–48h)</option>
+                <option>Priority (same day)</option>
+              </select>
+              <div class="invalid-feedback">Please choose an urgency level.</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" class="form-control" rows="4" required minlength="10"
+                      placeholder="Write your message…"></textarea>
+            <div class="invalid-feedback">Please write a message (at least 10 characters).</div>
+          </div>
+
+          <div class="d-flex flex-wrap" style="gap:.6rem;">
+            <button class="btn btn-ep" type="submit">Send message</button>
+            <button class="btn btn-ghost" type="reset">Clear</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="d-flex flex-wrap justify-content-between" style="gap:.6rem;">
+        <div>© <span id="year"></span> EPS — Edwards PowerLifting Supplies</div>
+        <div>Designed for lifters.</div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- CART MODAL -->
+  <div class="modal fade" id="cartModal" tabindex="-1" role="dialog" aria-labelledby="cartTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+      <div class="modal-content panel" style="border-radius: var(--radius);">
+        <div class="modal-header" style="border-bottom:1px solid var(--line);">
+          <h5 class="modal-title" id="cartTitle">Shopping cart</h5>
+          <button type="button" class="close text-light" data-dismiss="modal" aria-label="Close cart">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div id="cartEmpty" class="text-center" style="color:var(--muted); display:none;">
+            Cart is empty. Add a product to begin.
+          </div>
+
+          <div class="table-responsive">
+            <table class="table table-dark table-borderless mb-0" style="background:transparent;">
+              <thead>
+                <tr style="color:var(--muted);">
+                  <th scope="col">Item</th>
+                  <th scope="col">Price</th>
+                  <th scope="col" style="width:160px;">Qty</th>
+                  <th scope="col" class="text-right">Line total</th>
+                  <th scope="col" class="text-right">Remove</th>
+                </tr>
+              </thead>
+              <tbody id="cartRows"></tbody>
+            </table>
+          </div>
+
+          <hr style="border-color:var(--line);">
+
+          <div class="d-flex justify-content-between align-items-center flex-wrap" style="gap:.6rem;">
+            <div style="color:var(--muted);">
+              <small>Free shipping over £75.</small>
+            </div>
+            <div class="text-right">
+              <div><span style="color:var(--muted);">Subtotal:</span> <strong id="cartSubtotal">£0.00</strong></div>
+              <div><span style="color:var(--muted);">Shipping:</span> <strong id="cartShipping">£0.00</strong></div>
+              <div class="mt-1" style="font-size:1.1rem;"><span style="color:var(--muted);">Total:</span> <strong id="cartTotal">£0.00</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer" style="border-top:1px solid var(--line);">
+          <button id="clearCart" class="btn btn-ghost" type="button">Clear cart</button>
+          <button id="checkoutBtn" class="btn btn-ep" type="button">Checkout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT DETAILS MODAL -->
+  <div class="modal fade" id="productModal" tabindex="-1" role="dialog" aria-labelledby="productModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+      <div class="modal-content panel" style="border-radius: var(--radius);">
+        <div class="modal-header" style="border-bottom:1px solid var(--line);">
+          <h5 class="modal-title" id="productModalTitle">Product</h5>
+          <button type="button" class="close text-light" data-dismiss="modal" aria-label="Close product details">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <!-- Note: for modal we also need contain support -->
+          <div id="productModalMedia" class="product-media mb-3" style="height: 220px;">
+            <img id="productModalImg" alt="" />
+            <div class="media-overlay" aria-hidden="true"></div>
+
+            <div class="eps-badge" aria-hidden="true">
+              <span class="eps-dot"></span> EPS
+            </div>
+
+            <div class="media-label" id="productModalCatPill"></div>
+          </div>
+
+          <p id="productModalDesc" style="color:var(--muted);" class="mb-2"></p>
+          <div class="d-flex justify-content-between align-items-center">
+            <div class="price" id="productModalPrice"></div>
+            <span class="badge-tag" id="productModalCategory"></span>
+          </div>
+        </div>
+
+        <div class="modal-footer" style="border-top:1px solid var(--line);">
+          <button class="btn btn-ghost" type="button" data-dismiss="modal">Close</button>
+          <button id="productModalAdd" class="btn btn-ep" type="button">Add to cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div aria-live="polite" aria-atomic="true" style="position: fixed; top: 76px; right: 14px; z-index: 1055;">
+    <div id="liveToast" class="toast" role="status" data-delay="2500">
+      <div class="toast-header" style="background:transparent; border-bottom:1px solid var(--line);">
+        <strong class="mr-auto">EPS</strong>
+        <small style="color:var(--muted);">Now</small>
+        <button type="button" class="ml-2 mb-1 close text-light" data-dismiss="toast" aria-label="Close toast">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="toast-body" id="toastBody">Updated.</div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.4/dist/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // ----------------------------
+    // Fallback image (single-file SVG)
+    // ----------------------------
+    function fallbackSvgDataUrl(label){
+      const safe = String(label).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+      const svg =
+        `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750">
+          <defs>
+            <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#e11d48" stop-opacity="0.92"/>
+              <stop offset="1" stop-color="#07070a" stop-opacity="1"/>
+            </linearGradient>
+          </defs>
+          <rect width="1200" height="750" fill="url(#g)"/>
+          <circle cx="180" cy="140" r="140" fill="#ffffff" opacity="0.10"/>
+          <circle cx="1060" cy="120" r="220" fill="#ffffff" opacity="0.07"/>
+          <text x="70" y="160" font-family="Montserrat, Arial, sans-serif" font-size="64" fill="#ffffff" opacity="0.92" font-weight="800">EPS</text>
+          <text x="70" y="660" font-family="Montserrat, Arial, sans-serif" font-size="44" fill="#ffffff" opacity="0.92" font-weight="800">${safe}</text>
+          <text x="70" y="710" font-family="Montserrat, Arial, sans-serif" font-size="26" fill="#ffffff" opacity="0.78">Edwards PowerLifting Supplies</text>
+        </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    // ----------------------------
+    // Products (LOCAL IMAGES)
+    // contain:true => show whole image (no cropping)
+    // ----------------------------
+    const PRODUCTS = [
+      {
+        id:"lever-belt-10mm",
+        name:"EPS Lever Belt (10mm)",
+        category:"Belts",
+        price:119.99,
+        tags:["Lever","Bracing","Training"],
+        desc:"10mm lever belt built for consistent bracing under heavy squats and pulls. Fast on/off with secure fit.",
+        img:"eps-belt-10mm.PNG"
+      },
+      {
+        id:"lever-belt-13mm",
+        name:"EPS Lever Belt (13mm)",
+        category:"Belts",
+        price:149.99,
+        tags:["Max Support","Stiff","Heavy"],
+        desc:"13mm lever belt for maximum rigidity. Best suited to experienced lifters chasing heavy singles.",
+        img:"eps-belt-13mm.PNG"
+      },
+      {
+        id:"deadlift-shoes",
+        name:"Deadlift Shoes (Flat Sole)",
+        category:"Shoes",
+        price:54.99,
+        tags:["Stable","Thin Sole","Pull"],
+        desc:"Flat, thin sole for stable pulling and consistent setup. Ideal for deadlifts and accessory work.",
+        img:"eps-deadlift shoes.png"
+      },
+      {
+        id:"squat-shoes",
+        name:"Squat Shoes (Raised Heel)",
+        category:"Shoes",
+        price:89.99,
+        tags:["Heel","Depth","Squat"],
+        desc:"Raised heel supports ankle mobility and upright positioning, helping you hit depth more comfortably.",
+        img:"eps squat shoes raised heel.png"
+      },
+      {
+        id:"knee-sleeves-7mm",
+        name:"Knee Sleeves (7mm)",
+        category:"Sleeves",
+        price:49.99,
+        tags:["Warmth","Compression","Squat"],
+        desc:"7mm knee sleeves for warmth and compression. Supports joint comfort during volume and heavy sets.",
+        img:"eps knee sleeves 7mm.png"
+      },
+      {
+        id:"elbow-sleeves-5mm",
+        name:"Elbow Sleeves (5mm)",
+        category:"Sleeves",
+        price:34.99,
+        tags:["Bench","Support","Pressing"],
+        desc:"5mm elbow sleeves provide warmth and compression for bench volume and accessory pressing.",
+        img:"eps elbow sleeves.PNG"
+      },
+      {
+        id:"wrist-wraps",
+        name:"Wrist Wraps (Heavy Duty)",
+        category:"Wraps",
+        price:19.99,
+        tags:["Bench","Stability","Heavy"],
+        desc:"Stiff wrist wraps to improve stability on heavy bench and overhead work. Adjustable tension.",
+        img:"eps wrist wraps.png"
+      },
+      {
+        id:"gym-bag",
+        name:"EPS Gym Bag (45L)",
+        category:"Bags",
+        price:39.99,
+        tags:["Durable","Compartments","Travel"],
+        desc:"Spacious 45L gym bag with compartments for shoes, wraps, sleeves and daily essentials.",
+        img:"eps gym bag.png"
+      },
+      {
+        id:"chalk-block",
+        name:"Chalk Block",
+        category:"Chalk",
+        price:6.99,
+        tags:["Grip","Dry","Classic"],
+        desc:"Classic chalk block for reliable grip on heavy sets. Use responsibly and clean up after sessions.",
+        img:"eps chalk block.png"
+      },
+      {
+        id:"liquid-chalk",
+        name:"Liquid Chalk",
+        category:"Chalk",
+        price:10.99,
+        tags:["Low mess","Portable","Fast dry"],
+        desc:"Liquid chalk dries quickly and reduces mess. Ideal for busy gyms and competitions.",
+        img:"eps liquid chalk.png",
+        contain:true
+      },
+      {
+        id:"singlet-classic",
+        name:"EPS Singlet (Classic)",
+        category:"Singlets",
+        price:59.99,
+        tags:["Competition","Comfort","Black/Red"],
+        desc:"Competition-style singlet in black/red with EPS branding. Designed for mobility and a secure fit.",
+        img:"eps singlet.png",
+        contain:true
+      }
+    ];
+
+    // ----------------------------
+    // Cart state (localStorage)
+    // ----------------------------
+    const STORAGE_KEY = "eps_cart_v1";
+    let cart = loadCart();
+    let modalProductId = null;
+
+    // ----------------------------
+    // Helpers
+    // ----------------------------
+    function formatGBP(n){ return "£" + n.toFixed(2); }
+    function saveCart(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(cart)); }
+    function loadCart(){
+      try{ const raw = localStorage.getItem(STORAGE_KEY); return raw ? JSON.parse(raw) : {}; }
+      catch(e){ return {}; }
+    }
+    function cartCount(){ return Object.values(cart).reduce((a,b)=>a+b,0); }
+    function findProduct(id){ return PRODUCTS.find(p => p.id === id); }
+    function escapeHtml(str){
+      return String(str)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+    function showToast(msg){
+      $("#toastBody").text(msg);
+      $("#srStatus").text(msg);
+      $("#liveToast").toast("show");
+    }
+
+    // ----------------------------
+    // Rendering
+    // ----------------------------
+    function renderProducts(){
+      const q = ($("#searchInput").val() || "").trim().toLowerCase();
+      const cat = $("#categorySelect").val();
+
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = (cat === "all") || (p.category === cat);
+        const matchQ =
+          !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          p.tags.some(t => t.toLowerCase().includes(q));
+        return matchCat && matchQ;
+      });
+
+      const $grid = $("#productGrid");
+      $grid.empty();
+
+      if(filtered.length === 0){
+        $grid.append(`
+          <div class="col-12">
+            <div class="panel p-3">
+              <strong>No results.</strong>
+              <p class="mb-0" style="color:var(--muted);">Try a different search term or reset filters.</p>
+            </div>
+          </div>
+        `);
+        return;
+      }
+
+      filtered.forEach(p => {
+        const tags = p.tags.map(t => `<span class="badge-tag">${escapeHtml(t)}</span>`).join("");
+        const fallback = fallbackSvgDataUrl(p.name);
+        const mediaClass = p.contain ? "product-media contain" : "product-media";
+
+        $grid.append(`
+          <div class="col-12 col-md-6 col-lg-4 mb-3">
+            <article class="panel product-card" aria-label="Product: ${escapeHtml(p.name)}">
+              <div class="${mediaClass}">
+                <img
+                  src="${p.img}"
+                  alt="${escapeHtml(p.name)} product image"
+                  loading="lazy"
+                  onerror="this.onerror=null;this.src='${fallback}';"
+                >
+                <div class="media-overlay" aria-hidden="true"></div>
+
+                <div class="eps-badge" aria-hidden="true">
+                  <span class="eps-dot"></span> EPS
+                </div>
+
+                <div class="media-label">${escapeHtml(p.category)}</div>
+              </div>
+
+              <div class="p-3">
+                <div class="d-flex justify-content-between align-items-start">
+                  <h3 class="h5 mb-1" style="font-weight:800;">${escapeHtml(p.name)}</h3>
+                  <div class="price" aria-label="Price ${formatGBP(p.price)}">${formatGBP(p.price)}</div>
+                </div>
+
+                <div>${tags}</div>
+
+                <p class="mt-2 mb-3" style="color:var(--muted); min-height:54px;">${escapeHtml(p.desc)}</p>
+
+                <div class="d-flex flex-wrap" style="gap:.5rem;">
+                  <button class="btn btn-ghost btn-sm" type="button" data-product="${p.id}" data-action="details">Details</button>
+                  <button class="btn btn-ep btn-sm" type="button" data-product="${p.id}" data-action="add">Add to cart</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        `);
+      });
+    }
+
+    function updateCartBadge(){ $("#cartCount").text(cartCount()); }
+
+    function renderCart(){
+      const $rows = $("#cartRows");
+      $rows.empty();
+
+      const ids = Object.keys(cart);
+      $("#cartEmpty").toggle(ids.length === 0);
+
+      let subtotal = 0;
+
+      ids.forEach(id => {
+        const p = findProduct(id);
+        if(!p) return;
+
+        const qty = cart[id];
+        const line = p.price * qty;
+        subtotal += line;
+
+        $rows.append(`
+          <tr>
+            <td>
+              <strong>${escapeHtml(p.name)}</strong><br>
+              <small style="color:var(--muted);">${escapeHtml(p.category)}</small>
+            </td>
+            <td>${formatGBP(p.price)}</td>
+            <td>
+              <div class="input-group input-group-sm">
+                <div class="input-group-prepend">
+                  <button class="btn btn-ghost" type="button" data-action="dec" data-product="${p.id}"
+                          aria-label="Decrease quantity for ${escapeHtml(p.name)}">−</button>
+                </div>
+                <input class="form-control text-center" value="${qty}" aria-label="Quantity for ${escapeHtml(p.name)}" readonly>
+                <div class="input-group-append">
+                  <button class="btn btn-ghost" type="button" data-action="inc" data-product="${p.id}"
+                          aria-label="Increase quantity for ${escapeHtml(p.name)}">+</button>
+                </div>
+              </div>
+            </td>
+            <td class="text-right"><strong>${formatGBP(line)}</strong></td>
+            <td class="text-right">
+              <button class="btn btn-ghost btn-sm" type="button" data-action="remove" data-product="${p.id}"
+                      aria-label="Remove ${escapeHtml(p.name)}">Remove</button>
+            </td>
+          </tr>
+        `);
+      });
+
+      const shipping = subtotal >= 75 ? 0 : (subtotal > 0 ? 4.99 : 0);
+      const total = subtotal + shipping;
+
+      $("#cartSubtotal").text(formatGBP(subtotal));
+      $("#cartShipping").text(formatGBP(shipping));
+      $("#cartTotal").text(formatGBP(total));
+    }
+
+    function addToCart(id){
+      cart[id] = (cart[id] || 0) + 1;
+      saveCart();
+      updateCartBadge();
+      showToast("Added to cart.");
+    }
+
+    function removeFromCart(id){
+      delete cart[id];
+      saveCart();
+      updateCartBadge();
+      renderCart();
+      showToast("Removed from cart.");
+    }
+
+    function changeQty(id, delta){
+      if(!cart[id]) return;
+      cart[id] += delta;
+      if(cart[id] <= 0) delete cart[id];
+      saveCart();
+      updateCartBadge();
+      renderCart();
+    }
+
+    function openProductModal(id){
+      const p = findProduct(id);
+      if(!p) return;
+
+      modalProductId = id;
+      $("#productModalTitle").text(p.name);
+      $("#productModalDesc").text(p.desc);
+      $("#productModalPrice").text(formatGBP(p.price));
+      $("#productModalCategory").text(p.category);
+      $("#productModalCatPill").text(p.category);
+
+      // Apply contain style in modal if needed
+      const $media = $("#productModalMedia");
+      $media.toggleClass("contain", !!p.contain);
+
+      const img = document.getElementById("productModalImg");
+      img.src = p.img;
+      img.alt = p.name + " product image";
+      img.onerror = function(){
+        img.onerror = null;
+        img.src = fallbackSvgDataUrl(p.name);
+      };
+
+      $("#productModal").modal("show");
+    }
+
+    function validateContactForm(){
+      const form = document.getElementById("contactForm");
+      if(!form.checkValidity()){
+        $(form).addClass("was-validated");
+        return false;
+      }
+      $(form).addClass("was-validated");
+      return true;
+    }
+
+    function updateActiveNav(){
+      const sections = ["#shop","#value","#faq","#contact"];
+      const y = window.scrollY + 120;
+      let current = null;
+      for(const s of sections){
+        const el = document.querySelector(s);
+        if(el && el.offsetTop <= y) current = s;
+      }
+      $(".navbar-nav .nav-link").removeClass("active");
+      if(current){
+        $(`.navbar-nav .nav-link[href="${current}"]`).addClass("active");
+      }
+    }
+
+    // ----------------------------
+    // Event wiring (jQuery)
+    // ----------------------------
+    $(function(){
+      $("#year").text(new Date().getFullYear());
+
+      updateCartBadge();
+      renderProducts();
+      updateActiveNav();
+
+      $("#searchInput").on("input", renderProducts);
+      $("#categorySelect").on("change", renderProducts);
+
+      $("#resetFilters").on("click", function(){
+        $("#searchInput").val("");
+        $("#categorySelect").val("all");
+        renderProducts();
+        showToast("Filters reset.");
+      });
+
+      $("#productGrid").on("click", "button[data-action]", function(){
+        const action = $(this).data("action");
+        const id = $(this).data("product");
+        if(action === "add") addToCart(id);
+        if(action === "details") openProductModal(id);
+      });
+
+      $("#productModalAdd").on("click", function(){
+        if(modalProductId) addToCart(modalProductId);
+        $("#productModal").modal("hide");
+      });
+
+      $("#cartModal").on("show.bs.modal", function(){ renderCart(); });
+
+      $("#cartRows").on("click", "button[data-action]", function(){
+        const action = $(this).data("action");
+        const id = $(this).data("product");
+        if(action === "inc") changeQty(id, +1);
+        if(action === "dec") changeQty(id, -1);
+        if(action === "remove") removeFromCart(id);
+      });
+
+      $("#clearCart").on("click", function(){
+        cart = {};
+        saveCart();
+        updateCartBadge();
+        renderCart();
+        showToast("Cart cleared.");
+      });
+
+      $("#checkoutBtn").on("click", function(){
+        if(cartCount() === 0){
+          showToast("Add an item before checkout.");
+          return;
+        }
+        cart = {};
+        saveCart();
+        updateCartBadge();
+        renderCart();
+        $("#cartModal").modal("hide");
+        showToast("Checkout complete.");
+      });
+
+      $("#contactForm").on("submit", function(e){
+        e.preventDefault();
+        const ok = validateContactForm();
+        if(!ok){
+          showToast("Please fix the highlighted fields.");
+          return;
+        }
+        const name = $("#fullName").val().trim();
+        $("#contactForm")[0].reset();
+        $("#contactForm").removeClass("was-validated");
+        showToast(`Message sent. Thanks, ${name || "there"}!`);
+      });
+
+      $(window).on("scroll", updateActiveNav);
+    });
+  </script>
+</body>
+</html>
